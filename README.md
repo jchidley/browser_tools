@@ -27,9 +27,7 @@ These are intended functions, not verified outcomes in every browser. The legacy
 
 ## Blank New Tab Extension
 
-Replaces Edge's new-tab page with a plain white page. It is a Manifest V3 extension with no JavaScript, network requests, or declared permissions. The tab URL is an extension URL, not literally `about:blank`.
-
-To install in Edge, open `edge://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `blank-new-tab-extension` in this repository. If an earlier unpacked copy was loaded from a different location, remove that entry first; moving the files does not update Edge's stored path.
+Opens an empty page in new Edge tabs. See [installation and limitations](blank-new-tab-extension/README.md).
 
 ## MarkLink Bookmarklet
 
