@@ -1,19 +1,16 @@
 # Browser tools
 
-Tab Lister is a Chromium Manifest V3 extension; MarkLink is a separate bookmarklet. Complete requested local work with proportionate checks. Reviews do not authorize edits; installation, personal browsing-data access, clipboard/bookmark changes and publication require explicit scope.
+Require explicit authorization before installing extensions, using a personal browser profile or real tab data, changing browser settings, bookmarks, clipboard, or dependencies, or modifying remote/published state.
 
 ## Development
 
-- There is no package manager/build/test harness here. JavaScript syntax can be checked with `node --check <file>` (replace the placeholder). Synthetic API/DOM fixtures are not browser compatibility evidence.
-- Generate icons only when requested, from `list-tab-extension/`, using `bash export-icons.sh` with Inkscape already provisioned. It overwrites four PNGs and prints success even after a failed export; verify each output and inspect the images before claiming success. Do not execute the script for a documentation change.
-- Test executable extension changes in both Chrome and Edge using an explicitly approved disposable profile with synthetic tabs. Record untested browser/CSP/service-worker behavior; do not install in a personal profile merely to review guidance.
+- Check JS syntax with `node --check <file>` (no package manager, build, or test harness).
+- Regenerate icons only when requested, from `list-tab-extension/` with Inkscape already installed: run `inkscape icon.svg -w <size> -h <size> -o icon<size>.png` for sizes 128, 48, 32, 16 in PowerShell on Windows, or `bash export-icons.sh` on WSL. Verify and inspect each PNG (the script overwrites all four and always exits 0 / prints success).
+- Test extension changes in Edge using an explicitly approved disposable profile with synthetic tabs.
 
-## Actual boundaries and known defects
+## Boundaries and invariants
 
-- `background.js` uses `chrome.tabs` and `chrome.action`, querying all accessible tabs with `{}`. Names, URLs, query tokens and downloaded/copied lists can be private. Do not collect or publish real tab data for tests.
-- HTML title text and anchor URLs are escaped, but favicon attributes are not; JSON embedded in inline script does not escape closing script tags. Markdown destinations are inserted raw. **The generated page is not safe for arbitrary untrusted tab metadata.** Preserve these findings explicitly until a separately validated hardening change; escaping Markdown link text alone is not sanitization.
-- The code attempts data-URL then blob-URL tab creation. Preserve the intended Edge fallback when changing behavior, but do not claim it works in the manifest's service-worker context without real-browser evidence. No Firefox publishing support is established.
-- Clipboard code attempts a legacy `execCommand` fallback. A false return is ignored and can still display success; MarkLink Simple instead prompts for manual copying. Do not describe a toast as verified clipboard content.
-- Preserve title escaping of `[]()` and backslashes and the existing `prefers-color-scheme` styling. Do not claim URL safety, visual quality, cross-browser compatibility or clipboard success from syntax/mocked tests.
-
-See [README](README.md) and [MarkLink instructions](markdown-link-favourite/README.md). Report changed paths, actual checks and remaining runtime/security limits. Leave browser settings, bookmarks, clipboard, dependencies and remote state unchanged unless explicitly authorized.
+- Do not remove security warnings or claim the generated Tab Lister page or Markdown output is safe for untrusted tab metadata until a separately validated hardening change fixes unescaped `favIconUrl`, unescaped `</script>` in inline JSON, and raw Markdown URL destinations.
+- Preserve an Edge fallback if `data:` URL tab creation fails in `list-tab-extension/background.js` (replace `URL.createObjectURL` with a working MV3 approach if refactoring), without claiming the current `URL.createObjectURL` path works in a service worker until verified in Edge.
+- Preserve Markdown title escaping (`[]()` and `\`) and Tab Lister's `prefers-color-scheme` styling.
+- Do not claim browser/service-worker compatibility, URL safety, visual quality, or clipboard success from syntax checks, mocked tests, or UI toasts; report changed paths, actual checks, and remaining runtime/security/untested-browser limits.
