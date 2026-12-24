@@ -4,30 +4,26 @@ Simple browser utilities for tab management and link copying.
 
 ## Tab Lister Extension
 
-Attempts to list all accessible tabs in a new tab with Markdown export and copy buttons. This is experimental code, not a hardened tab-data exporter: favicon attributes are unescaped and tab data embedded in inline script can contain closing script tags. Do not use arbitrary untrusted pages or a personal browsing profile to test it. Exported titles/URLs may contain private data and tokens; protect downloaded files and clipboard contents.
+Tab Lister opens a snapshot of accessible tabs across windows, excluding the new report itself. Reload the report to refresh it. **Copy** exports one row, **Copy All** exports the full Markdown list, and **Download .md** saves the same list. If clipboard access fails, select and copy from the manual text box.
 
-### Installation (Microsoft Edge on Windows)
+The report is a packaged Manifest V3 page. It renders titles as text, ignores site favicons and does not embed tab data in scripts. Only HTTP(S) addresses become links. Other addresses, including browser settings and local files, appear as text and export as Markdown code spans.
 
-Historical manual installation steps, for an explicitly approved disposable test profile only. The extension uses Manifest V3 `chrome.tabs`/`chrome.action`; data-URL creation and the attempted blob fallback are not certified to work under current browser/service-worker restrictions. No browser installation is required for a documentation review.
-
-1. Open Edge and go to `edge://extensions/`
-2. Enable **Developer mode** (toggle in bottom-left)
-3. Click **Load unpacked**
-4. Select the `list-tab-extension` folder
-5. Pin the extension to your toolbar (optional)
-
-### Usage
-
-Click the extension icon to open a new tab listing all your open tabs. From there you can:
-- Copy individual tabs as markdown links
-- Copy all tabs as a markdown list
-- Download the list as a `.md` file
-
-These are intended functions, not verified outcomes in every browser. The legacy clipboard fallback ignores a false return and may show success without copying. Titles escape Markdown `[]()` and backslashes, but URL destinations remain raw and may not form safe/valid Markdown links.
+This is experimental, not a guarantee of safety for untrusted metadata or every Markdown renderer. Do not use arbitrary untrusted pages or a personal browsing profile to test it. Exported titles/URLs may contain private data and tokens; protect downloaded files and clipboard contents.
 
 ## Blank New Tab Extension
 
-Opens an empty page in new Edge tabs. See [installation and limitations](blank-new-tab-extension/README.md).
+Replaces the default new-tab page with an empty page that follows the browser's light or dark color scheme. See [details](blank-new-tab-extension/README.md).
+
+## Loading either extension for testing (Edge or Chrome)
+
+Use an explicitly approved disposable test profile with synthetic tabs.
+
+1. Open `edge://extensions/` or `chrome://extensions/`.
+2. Enable **Developer mode** and click **Load unpacked**.
+3. Select `list-tab-extension` or `blank-new-tab-extension`. Repeat for the other extension.
+4. Click Tab Lister in the extensions menu or pin it to the toolbar. For Blank New Tab, open a new tab and confirm the override if prompted.
+
+Run `node --test tests/export.test.mjs` for the synthetic formatting checks. These do not exercise the browser, clipboard or downloads.
 
 ## MarkLink Bookmarklet
 

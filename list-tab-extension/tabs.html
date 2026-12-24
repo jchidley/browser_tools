@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Open Tabs</title>
+    <link rel="stylesheet" href="tabs.css">
+    <script type="module" src="tabs.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Open Tabs</h1>
+            <span class="tab-count" id="summary">Loading…</span>
+        </div>
+        <div class="button-group">
+            <button class="btn md-btn" id="copy" disabled>Copy All</button>
+            <button class="btn md-btn" id="download" disabled>Download .md</button>
+        </div>
+    </header>
+    <div id="status" role="status"></div>
+    <textarea hidden readonly rows="6" aria-label="Markdown for manual copying"></textarea>
+    <table>
+        <thead><tr><th>Title</th><th>URL</th></tr></thead>
+        <tbody></tbody>
+    </table>
+</body>
+</html>
